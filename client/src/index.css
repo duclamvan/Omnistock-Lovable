@@ -1,0 +1,851 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Prevent text cursor from appearing on non-editable elements */
+h1, h2, h3, h4, h5, h6, p, span, div, label {
+  caret-color: transparent;
+}
+
+/* Allow cursor in actual input elements */
+input, textarea, [contenteditable="true"] {
+  caret-color: auto;
+}
+
+/* Subtle scale animation for completed items */
+@keyframes subtle-pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Bouncy counter animation for order status changes */
+@keyframes bounce-count {
+  0% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.3);
+  }
+  50% {
+    transform: scale(0.9);
+  }
+  75% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-bounce-count {
+  animation: bounce-count 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  display: inline-block;
+}
+
+/* Simple drag and drop styles - minimal and functional */
+[data-rbd-draggable] {
+  transition: none;
+}
+
+[data-rbd-drag-handle] {
+  cursor: grab !important;
+}
+
+[data-rbd-drag-handle]:active {
+  cursor: grabbing !important;
+}
+
+/* Unpack animation - spreading cards effect */
+@keyframes unpack-spread {
+  0% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.95) translateY(-10px);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Fade in animation for save confirmations */
+@keyframes fade-in {
+  from { 
+    opacity: 0; 
+    transform: scale(0.95); 
+  }
+  to { 
+    opacity: 1; 
+    transform: scale(1); 
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+/* Shimmer animation for progress bars */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite;
+}
+
+@keyframes ripple-effect {
+  0% {
+    background: radial-gradient(circle at center, rgba(23, 23, 23, 0.2) 0%, transparent 0%);
+  }
+  50% {
+    background: radial-gradient(circle at center, rgba(23, 23, 23, 0.1) 50%, transparent 50%);
+  }
+  100% {
+    background: radial-gradient(circle at center, transparent 100%, transparent 100%);
+  }
+}
+
+.unpack-animation {
+  animation: ripple-effect 1s ease-out;
+  position: relative;
+}
+
+.unpack-animation > div {
+  animation: unpack-spread 0.6s ease-out;
+}
+
+/* Stagger the animation for each card */
+.unpack-animation > div:nth-child(1) { animation-delay: 0ms; }
+.unpack-animation > div:nth-child(2) { animation-delay: 50ms; }
+.unpack-animation > div:nth-child(3) { animation-delay: 100ms; }
+.unpack-animation > div:nth-child(4) { animation-delay: 150ms; }
+.unpack-animation > div:nth-child(5) { animation-delay: 200ms; }
+.unpack-animation > div:nth-child(6) { animation-delay: 250ms; }
+.unpack-animation > div:nth-child(7) { animation-delay: 300ms; }
+.unpack-animation > div:nth-child(8) { animation-delay: 350ms; }
+.unpack-animation > div:nth-child(9) { animation-delay: 400ms; }
+.unpack-animation > div:nth-child(10) { animation-delay: 450ms; }
+
+/* Add a particle effect for unpacking */
+@keyframes particle-burst {
+  0% {
+    transform: translate(0, 0) scale(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(var(--x), var(--y)) scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate(calc(var(--x) * 2), calc(var(--y) * 2)) scale(0.5);
+    opacity: 0;
+  }
+}
+
+.unpack-particle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: linear-gradient(135deg, #171717, #262626);
+  border-radius: 50%;
+  animation: particle-burst 0.8s ease-out forwards;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.completed-next-button {
+  animation: subtle-pulse 2s ease-in-out infinite;
+  background: linear-gradient(to right, #171717, #0a0a0a);
+  color: white !important;
+  border: 2px solid #171717 !important;
+  transition: all 0.3s ease;
+}
+
+.completed-next-button:hover {
+  background: linear-gradient(to right, #262626, #171717);
+  animation-play-state: paused;
+  transform: scale(1.05);
+}
+
+:root {
+  /* ===== Light Mode - Base Colors ===== */
+  /* Foundation layer - Used as document background and primary text */
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(222, 84%, 4.9%);
+  
+  /* ===== Surface Colors ===== */
+  /* Used for cards, panels, and elevated content to create visual hierarchy */
+  --surface-primary: hsl(0, 0%, 100%);        /* Main background for cards */
+  --surface-secondary: hsl(210, 40%, 98%);    /* Secondary surfaces, subtle backgrounds */
+  --surface-elevated: hsl(0, 0%, 100%);       /* Elevated surfaces with higher shadows */
+  
+  /* ===== Text Hierarchy ===== */
+  /* Ordered by prominence - maintain contrast ratios for accessibility */
+  --text-primary: hsl(222, 84%, 4.9%);        /* Primary text, headings (AA+ contrast) */
+  --text-secondary: hsl(215, 25%, 26.7%);     /* Secondary text, descriptions */
+  --text-muted: hsl(215, 16%, 46.9%);         /* Muted text, placeholders */
+  --text-subtle: hsl(215, 16%, 60%);          /* Very subtle text, disabled states */
+  
+  /* ===== Border Colors ===== */
+  /* For dividers, outlines, and separators */
+  --border-default: hsl(214, 32%, 91%);       /* Standard borders */
+  --border-subtle: hsl(210, 40%, 95%);        /* Subtle borders, light dividers */
+  --border-emphasis: hsl(214, 32%, 85%);      /* Emphasized borders, focus rings */
+  
+  /* ===== Interactive State Colors ===== */
+  /* Consistent hover, active, and disabled states across components */
+  --state-hover: hsl(210, 40%, 96%);          /* Hover background */
+  --state-active: hsl(210, 40%, 92%);         /* Active/pressed background */
+  --state-disabled: hsl(210, 40%, 98%);       /* Disabled background */
+  --state-disabled-text: hsl(215, 16%, 60%);  /* Disabled text */
+  
+  /* ===== Legacy Shadcn Variables ===== */
+  /* Maintained for backwards compatibility with existing components */
+  --muted: hsl(210, 40%, 98%);
+  --muted-foreground: hsl(215, 16%, 46.9%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(222, 84%, 4.9%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(222, 84%, 4.9%);
+  --border: hsl(214, 32%, 91%);
+  --input: hsl(214, 32%, 91%);
+  --primary: hsl(188, 78%, 41%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(210, 40%, 98%);
+  --secondary-foreground: hsl(222, 84%, 4.9%);
+  --accent: hsl(210, 40%, 98%);
+  --accent-foreground: hsl(222, 84%, 4.9%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(210, 40%, 98%);
+  --ring: hsl(188, 78%, 41%);
+  --radius: 0.75rem;
+  --chart-1: hsl(188, 78%, 41%);
+  --chart-2: hsl(188, 60%, 55%);
+  --chart-3: hsl(43, 96%, 56%);
+  --chart-4: hsl(200, 85%, 45%);
+  --chart-5: hsl(175, 70%, 50%);
+  
+  /* ===== Mobile Header Configuration ===== */
+  --mobile-header-height-expanded: 3.5rem; /* 56px - 14 units */
+  --mobile-header-height-collapsed: 3rem; /* 48px - 12 units */
+  --mobile-header-height-current: var(--mobile-header-height-expanded);
+  --mobile-header-elevation: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+}
+
+.dark {
+  /* ===== Dark Mode - Base Colors ===== */
+  /* Foundation layer - Dark backgrounds with high contrast text */
+  --background: hsl(222, 84%, 4.9%);
+  --foreground: hsl(210, 40%, 98%);
+  
+  /* ===== Surface Colors ===== */
+  /* Elevated surfaces create depth with lighter backgrounds in dark mode */
+  --surface-primary: hsl(220, 26%, 14%);      /* Main background for cards - elevated from page bg */
+  --surface-secondary: hsl(217, 32%, 17%);    /* Secondary surfaces, subtle backgrounds */
+  --surface-elevated: hsl(220, 26%, 18%);     /* Elevated surfaces with higher shadows */
+  
+  /* ===== Text Hierarchy ===== */
+  /* Reversed brightness - lighter text on dark backgrounds */
+  --text-primary: hsl(210, 40%, 98%);         /* Primary text, headings (AA+ contrast) */
+  --text-secondary: hsl(214, 32%, 80%);       /* Secondary text, descriptions */
+  --text-muted: hsl(215, 16%, 65%);           /* Muted text, placeholders */
+  --text-subtle: hsl(215, 16%, 50%);          /* Very subtle text, disabled states */
+  
+  /* ===== Border Colors ===== */
+  /* Lighter borders create subtle separation in dark mode */
+  --border-default: hsl(217, 32%, 24%);       /* Standard borders */
+  --border-subtle: hsl(217, 32%, 20%);        /* Subtle borders, light dividers */
+  --border-emphasis: hsl(217, 32%, 30%);      /* Emphasized borders, focus rings */
+  
+  /* ===== Interactive State Colors ===== */
+  /* Lighter backgrounds indicate interactive states */
+  --state-hover: hsl(217, 32%, 20%);          /* Hover background */
+  --state-active: hsl(217, 32%, 24%);         /* Active/pressed background */
+  --state-disabled: hsl(217, 32%, 12%);       /* Disabled background */
+  --state-disabled-text: hsl(215, 16%, 40%);  /* Disabled text */
+  
+  /* ===== Legacy Shadcn Variables ===== */
+  /* Maintained for backwards compatibility with existing components */
+  --muted: hsl(217, 32%, 17%);
+  --muted-foreground: hsl(215, 16%, 46.9%);
+  --popover: hsl(220, 26%, 14%);
+  --popover-foreground: hsl(210, 40%, 98%);
+  --card: hsl(220, 26%, 14%);
+  --card-foreground: hsl(210, 40%, 98%);
+  --border: hsl(217, 32%, 24%);
+  --input: hsl(217, 32%, 24%);
+  --primary: hsl(188, 78%, 50%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(217, 32%, 17%);
+  --secondary-foreground: hsl(210, 40%, 98%);
+  --accent: hsl(217, 32%, 20%);
+  --accent-foreground: hsl(210, 40%, 98%);
+  --destructive: hsl(0, 62%, 30%);
+  --destructive-foreground: hsl(210, 40%, 98%);
+  --ring: hsl(188, 78%, 50%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+  
+  /* Smooth transitions for interactive elements */
+  button, a, input, select, textarea {
+    transition: all 0.3s ease-in-out;
+  }
+  
+  /* Card hover animations */
+  [class*="Card"] {
+    transition: all 0.3s ease-in-out;
+  }
+  
+  /* Make all SVG icons click-through so buttons are fully clickable */
+  button svg,
+  a svg,
+  [role="button"] svg,
+  [role="link"] svg,
+  [data-testid*="button"] svg,
+  [data-testid*="link"] svg {
+    pointer-events: none;
+  }
+}
+
+/* Custom styles for the WMS application */
+.primary {
+  color: hsl(188, 78%, 41%);
+}
+
+.bg-primary {
+  background-color: hsl(188, 78%, 41%);
+}
+
+.border-primary {
+  border-color: hsl(188, 78%, 41%);
+}
+
+/* Mobile Optimized Animations for Pick & Pack */
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s ease-out;
+}
+
+/* Touch optimization for mobile */
+.touch-manipulation {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.text-primary {
+  color: hsl(188, 78%, 41%);
+}
+
+.bg-emerald-50 {
+  background-color: hsl(0, 0%, 96%);
+}
+
+.text-emerald-600 {
+  color: hsl(0, 0%, 20%);
+}
+
+.bg-blue-50 {
+  background-color: hsl(214, 95%, 96%);
+}
+
+.text-blue-600 {
+  color: hsl(214, 95%, 50%);
+}
+
+.bg-green-50 {
+  background-color: hsl(0, 0%, 96%);
+}
+
+.text-green-600 {
+  color: hsl(0, 0%, 20%);
+}
+
+.bg-yellow-50 {
+  background-color: hsl(43, 96%, 96%);
+}
+
+.text-yellow-600 {
+  color: hsl(43, 96%, 50%);
+}
+
+.bg-orange-50 {
+  background-color: hsl(25, 95%, 96%);
+}
+
+.text-orange-600 {
+  color: hsl(25, 95%, 50%);
+}
+
+.bg-slate-50 {
+  background-color: hsl(210, 40%, 98%);
+}
+
+.text-slate-500 {
+  color: hsl(215, 16%, 46.9%);
+}
+
+.text-slate-600 {
+  color: hsl(215, 25%, 26.7%);
+}
+
+.text-slate-700 {
+  color: hsl(215, 25%, 26.7%);
+}
+
+.text-slate-800 {
+  color: hsl(215, 25%, 16.7%);
+}
+
+.text-slate-900 {
+  color: hsl(222, 84%, 4.9%);
+}
+
+.border-slate-200 {
+  border-color: hsl(214, 32%, 91%);
+}
+
+.border-slate-100 {
+  border-color: hsl(210, 40%, 95%);
+}
+
+/* Mobile-First Responsive Utilities */
+@layer utilities {
+  /* Responsive table utilities */
+  .table-mobile-stack {
+    @apply block sm:table;
+  }
+  
+  .table-mobile-row {
+    @apply block sm:table-row border-b sm:border-b-0;
+  }
+  
+  .table-mobile-cell {
+    @apply block sm:table-cell px-3 py-2 sm:px-6 sm:py-3;
+  }
+  
+  .table-mobile-label {
+    @apply inline-block sm:hidden font-medium min-w-[120px];
+  }
+  
+  /* Mobile card layouts */
+  .mobile-card-grid {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4;
+  }
+  
+  /* Responsive text sizes */
+  .text-mobile-sm {
+    @apply text-xs sm:text-sm;
+  }
+  
+  .text-mobile-base {
+    @apply text-sm sm:text-base;
+  }
+  
+  .text-mobile-lg {
+    @apply text-base sm:text-lg;
+  }
+  
+  .text-mobile-xl {
+    @apply text-lg sm:text-xl;
+  }
+  
+  .text-mobile-2xl {
+    @apply text-xl sm:text-2xl;
+  }
+  
+  /* Mobile navigation */
+  .mobile-nav-toggle {
+    @apply lg:hidden;
+  }
+  
+  .mobile-sidebar {
+    @apply fixed inset-y-0 left-0 z-50 w-72 transform -translate-x-full transition-transform duration-300 ease-in-out lg:relative lg:translate-x-0;
+  }
+  
+  .mobile-sidebar-open {
+    @apply translate-x-0;
+  }
+  
+  /* Mobile padding/spacing */
+  .px-mobile {
+    @apply px-4 sm:px-6 lg:px-8;
+  }
+  
+  .py-mobile {
+    @apply py-4 sm:py-6 lg:py-8;
+  }
+  
+  /* Mobile overflow handling */
+  .mobile-scroll-container {
+    @apply overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0;
+  }
+  
+  /* Touch-friendly sizes */
+  .touch-target {
+    @apply min-h-[44px] min-w-[44px];
+  }
+  
+  /* Mobile-optimized form layouts */
+  .form-mobile-stack {
+    @apply space-y-4 sm:space-y-0 sm:grid sm:grid-cols-2 sm:gap-4;
+  }
+}
+
+/* Stone carved text effect */
+.text-shadow-sm {
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1), 
+               0 1px 3px rgba(0, 0, 0, 0.08),
+               inset 0 -1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* Force all portals to appear above picking interface */
+body > [data-radix-portal] {
+  z-index: 999999 !important;
+  position: fixed !important;
+}
+
+/* Ensure image modal appears above everything */
+body > div[style*="z-index: 999999"] {
+  z-index: 999999 !important;
+  position: fixed !important;
+}
+
+/* Skeleton Loading Animations */
+@keyframes skeleton-loading {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--muted) / 0.3) 25%,
+    hsl(var(--muted) / 0.5) 50%,
+    hsl(var(--muted) / 0.3) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite ease-in-out;
+  border-radius: var(--radius);
+}
+
+.skeleton-text {
+  height: 0.875rem;
+  margin-bottom: 0.5rem;
+  border-radius: var(--radius);
+}
+
+.skeleton-title {
+  height: 1.25rem;
+  width: 60%;
+  margin-bottom: 0.75rem;
+  border-radius: var(--radius);
+}
+
+.skeleton-button {
+  height: 2.5rem;
+  width: 6rem;
+  border-radius: var(--radius);
+}
+
+.skeleton-card {
+  height: 8rem;
+  border-radius: var(--radius);
+  margin-bottom: 1rem;
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.fade-in-delay {
+  opacity: 0;
+  animation: fadeIn 0.4s ease-out 0.1s forwards;
+}
+
+.fade-in-scale {
+  animation: fadeInScale 0.3s ease-out forwards;
+}
+
+.stagger-animation > * {
+  opacity: 0;
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.stagger-animation > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger-animation > *:nth-child(2) { animation-delay: 0.1s; }
+.stagger-animation > *:nth-child(3) { animation-delay: 0.15s; }
+.stagger-animation > *:nth-child(4) { animation-delay: 0.2s; }
+.stagger-animation > *:nth-child(5) { animation-delay: 0.25s; }
+.stagger-animation > *:nth-child(6) { animation-delay: 0.3s; }
+.stagger-animation > *:nth-child(7) { animation-delay: 0.35s; }
+.stagger-animation > *:nth-child(8) { animation-delay: 0.4s; }
+
+/* Professional Stacked Toast Notifications */
+@keyframes toast-slide-in {
+  from {
+    transform: translate3d(100%, 0, 0) scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes toast-slide-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    transform: translate3d(120%, 0, 0) scale(0.9);
+    opacity: 0;
+  }
+}
+
+@keyframes toast-stack-shift {
+  0% {
+    transform: var(--from-transform);
+    opacity: var(--from-opacity);
+  }
+  100% {
+    transform: var(--to-transform);
+    opacity: var(--to-opacity);
+  }
+}
+
+/* Toast viewport positioned in top-right below notification bell */
+[data-radix-toast-viewport] {
+  pointer-events: none !important;
+  position: fixed !important;
+  top: 72px !important; /* Below header (64px) + gap (8px) */
+  right: 16px !important;
+  width: auto !important;
+  max-width: 420px !important;
+  z-index: 100 !important; /* Above content, below modals (typically 1000+) */
+}
+
+/* Mobile responsive viewport */
+@media (max-width: 640px) {
+  [data-radix-toast-viewport] {
+    right: 12px !important;
+    max-width: calc(100vw - 24px) !important;
+  }
+}
+
+/* 3D Toast Stack - Top Right Below Notification Bell */
+.toast-3d {
+  pointer-events: auto !important;
+  position: relative !important; /* Changed from fixed - parent container handles positioning */
+  width: 100% !important;
+  max-width: 420px !important;
+  transform-style: preserve-3d !important;
+  backface-visibility: hidden !important;
+  -webkit-backface-visibility: hidden !important;
+  -webkit-font-smoothing: antialiased !important;
+  will-change: transform, opacity !important;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 640px) {
+  .toast-3d {
+    max-width: calc(100vw - 32px) !important;
+  }
+}
+
+/* Animation states with enhanced smooth timing */
+.toast-3d[data-state="open"] {
+  animation: toast-3d-slide-in 650ms cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+}
+
+.toast-3d[data-state="closed"] {
+  animation: toast-3d-slide-out 450ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+/* Smooth stacking animation class */
+.toast-repositioning {
+  animation: toast-stack-reposition 600ms cubic-bezier(0.165, 0.84, 0.44, 1) forwards !important;
+}
+
+/* Enhanced smooth animations for toast entry from top-right */
+@keyframes toast-3d-slide-in {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) translate3d(100%, -20px, -50px) scale(0.95);
+  }
+  60% {
+    opacity: 0.8;
+    transform: perspective(1200px) translate3d(-5px, 0, 0) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes toast-3d-slide-out {
+  0% {
+    opacity: 1;
+    transform: perspective(1200px) translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: perspective(1200px) translate3d(100%, 20px, -50px) scale(0.95);
+  }
+}
+
+/* Smooth stacking position transition */
+@keyframes toast-stack-reposition {
+  0% {
+    transform: var(--from-position);
+    opacity: var(--from-opacity);
+  }
+  100% {
+    transform: var(--to-position);
+    opacity: var(--to-opacity);
+  }
+}
+
+/* Performance optimizations */
+.toast-3d * {
+  backface-visibility: hidden !important;
+  -webkit-backface-visibility: hidden !important;
+}
+
+/* 3D hover effect */
+.toast-3d:hover {
+  z-index: 1000 !important;
+}
+
+/* Prevent layout shift */
+.toast-3d {
+  contain: layout style paint !important;
+}
+
+/* Hide navigation headers during active picking/packing mode */
+body.pickpack-active-mode header {
+  display: none !important;
+}
+
+body.pickpack-active-mode aside {
+  display: none !important;
+}
+
+body.pickpack-active-mode main {
+  margin-left: 0 !important;
+}
+
+/* Uppy Theme Overrides - Remove green colors */
+.uppy-Dashboard-browse,
+.uppy-DashboardContent-addMore,
+.uppy-Dashboard-AddFiles-title button {
+  color: hsl(var(--primary)) !important;
+}
+
+.uppy-Dashboard-AddFiles {
+  background: hsl(var(--background)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+
+.uppy-Dashboard-dropFilesHereHint {
+  background: hsl(var(--muted)) !important;
+  border-color: hsl(var(--border)) !important;
+  color: hsl(var(--muted-foreground)) !important;
+}
+
+.uppy-StatusBar-actions .uppy-StatusBar-actionBtn--upload,
+.uppy-DashboardContent-addMoreCaption {
+  background: hsl(var(--primary)) !important;
+  color: hsl(var(--primary-foreground)) !important;
+}
+
+.uppy-StatusBar.is-waiting .uppy-StatusBar-actions {
+  background: transparent !important;
+}
+
+.uppy-Dashboard-inner {
+  background: hsl(var(--card)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+
+.uppy-Dashboard-AddFiles-info {
+  color: hsl(var(--muted-foreground)) !important;
+}
+
+/* Remove the default green background on drag area */
+.uppy-Dashboard-AddFiles-list {
+  background: transparent !important;
+}
+
+.uppy-Dashboard-Item-action--remove {
+  color: hsl(var(--destructive)) !important;
+}
+
+.uppy-Dashboard-Item-progress .uppy-Dashboard-Item-progressIndicator {
+  fill: hsl(var(--primary)) !important;
+}
+
+/* Dark mode adjustments */
+.dark .uppy-Dashboard-inner {
+  background: hsl(var(--card)) !important;
+}
+
+.dark .uppy-Dashboard-AddFiles {
+  background: hsl(var(--card)) !important;
+}
